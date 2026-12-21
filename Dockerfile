@@ -1,5 +1,5 @@
 # Uses the latest LTS release of NodeJS
-FROM node:26.15.1@sha256:f7efbd697621b9f37c18767f5e02f116b2301818fb967b56ee7c049fa5d64be4 AS builder
+FROM node:26.15.1@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS builder
 
 # Stores the project files in /app
 WORKDIR /app
@@ -24,7 +24,7 @@ RUN npm run build
 # Initialize database with drizzle
 RUN npm run db:push -- --force
 
-FROM node:26.15.1@sha256:f7efbd697621b9f37c18767f5e02f116b2301818fb967b56ee7c049fa5d64be4
+FROM node:26.15.1@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 
 # Sets the production runtime user
 USER node:node
