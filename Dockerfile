@@ -35,7 +35,6 @@ WORKDIR /app
 # Copies production build to the image
 COPY --from=builder --chown=node:node /app/build ./build/
 COPY --from=builder --chown=node:node /app/local.db ./
-COPY --from=builder --chown=node:node /app/scripts/inject-origin.sh ./scripts/
 
 # NOTE: All neccessary files should already have been
 # installed/copied (see: `npm run postbuild:install`).
@@ -43,4 +42,4 @@ COPY --from=builder --chown=node:node /app/scripts/inject-origin.sh ./scripts/
 EXPOSE 3000
 
 # Starts the node server
-CMD ["sh", "-c", "bash scripts/inject-origin.sh && exec node ./build"]
+CMD [ "node", "./build" ]
